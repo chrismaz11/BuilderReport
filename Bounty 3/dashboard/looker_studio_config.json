@@ -1,0 +1,105 @@
+{
+  "dashboard_name": "Pleblab YouTube Analytics",
+  "description": "Real-time YouTube channel performance metrics",
+  "data_source": {
+    "type": "PostgreSQL",
+    "connection": "youtube_pleblab_analytics",
+    "table": "youtube_pleblab",
+    "refresh_frequency": "1 hour"
+  },
+  "charts": [
+    {
+      "name": "Total Views Over Time",
+      "type": "time_series",
+      "config": {
+        "x_axis": "date",
+        "y_axis": "view_count",
+        "chart_type": "line",
+        "color": "#FF6B6B"
+      }
+    },
+    {
+      "name": "Subscriber Growth",
+      "type": "time_series", 
+      "config": {
+        "x_axis": "date",
+        "y_axis": "subscriber_count",
+        "chart_type": "line",
+        "color": "#4ECDC4"
+      }
+    },
+    {
+      "name": "Video Count Progression",
+      "type": "time_series",
+      "config": {
+        "x_axis": "date", 
+        "y_axis": "video_count",
+        "chart_type": "stepped_line",
+        "color": "#45B7D1"
+      }
+    },
+    {
+      "name": "Current Metrics",
+      "type": "scorecard_group",
+      "config": {
+        "metrics": [
+          {
+            "name": "Total Views",
+            "field": "view_count",
+            "aggregation": "latest",
+            "format": "number"
+          },
+          {
+            "name": "Subscribers", 
+            "field": "subscriber_count",
+            "aggregation": "latest",
+            "format": "number"
+          },
+          {
+            "name": "Total Videos",
+            "field": "video_count", 
+            "aggregation": "latest",
+            "format": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Daily Growth Rates",
+      "type": "table",
+      "config": {
+        "columns": [
+          "date",
+          "daily_view_growth", 
+          "daily_subscriber_growth"
+        ],
+        "sort": "date DESC",
+        "limit": 30
+      }
+    }
+  ],
+  "filters": [
+    {
+      "name": "Date Range",
+      "field": "date",
+      "type": "date_range",
+      "default": "last_30_days"
+    }
+  ],
+  "layout": {
+    "rows": [
+      {
+        "height": "200px",
+        "charts": ["Current Metrics"]
+      },
+      {
+        "height": "300px", 
+        "charts": ["Total Views Over Time", "Subscriber Growth"]
+      },
+      {
+        "height": "300px",
+        "charts": ["Video Count Progression", "Daily Growth Rates"]
+      }
+    ]
+  }
+}
